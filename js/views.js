@@ -36,6 +36,12 @@
     ['file', 'Reports', 'Annual and activity reports to read and download.', '#/reports'],
     ['help', 'Help desk', 'Ask the International Cell or I-GUIDE for guidance.', '#/helpdesk']
   ];
+  const PEOPLE = [
+    { name: 'Mr. Kannan Narasimhan', role: 'Dean – Industry & International Relations', img: 'img/kannan-narasimhan.jpg', ini: 'KN' },
+    { name: 'Kanagalatha G', role: 'Senior International Relationship Coordinator', img: 'img/kanagalatha.jpg', ini: 'KG' },
+    { name: 'Sowmya Priya M', role: 'Executive Assistant & International Relationship Coordinator', img: 'img/sowmya-priya.jpg', ini: 'SP' },
+    { name: 'Ms. T. Nivethitha', role: 'Assistant Professor, ECE', img: 'https://sece.ac.in/wp-content/uploads/2024/06/Ms.T.Nivethitha.jpg', ini: 'TN' }
+  ];
   S.routes['/'] = main => {
     const mapped = U.filter(u => u.mapped);
     const feat = []; const seen = new Set();
@@ -78,6 +84,10 @@
         ${stat(records.all('enquiries').length, 'Student enquiries received', !records.all('enquiries').length)}
       </div>
       <p style="font-size:.85rem;margin-top:10px">University figures come from the QS 2027 workbook. Institutional figures show only after the International Cell publishes verified records.</p>
+    </div></section>
+    <section class="section leaders" id="leadership"><div class="wrap">
+      <div class="center-head"><h2>Leadership</h2><div class="bars"><i></i><i></i><i></i></div></div>
+      <div class="people">${PEOPLE.map(p => `<figure class="person"><div class="ph" data-i="${esc(p.ini)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()"></div><figcaption><b>${esc(p.name)}</b><span>${esc(p.role)}</span></figcaption></figure>`).join('')}</div>
     </div></section>
     <section class="section alt"><div class="wrap">
       <div class="sec-head"><div><div class="bars"><i></i><i></i><i></i></div><h2>Where do you want to start?</h2></div></div>
