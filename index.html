@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SECE Global Connect | International Relations Cell, Sri Eshwar College of Engineering</title>
+<meta name="description" content="Your gateway to global opportunities. Explore QS-ranked universities, match SECE programmes abroad, and find exchange, internship and partnership opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<div class="util"><div class="wrap">
+  <div><a href="https://sece.ac.in/" target="_blank" rel="noopener">sece.ac.in</a><a href="https://sece.ac.in/international-relations-3/" target="_blank" rel="noopener">International Relations (main site)</a><a href="https://studyinindia.gov.in/" target="_blank" rel="noopener">Study in India (official)</a></div>
+  <div><a href="tel:+914259200300">+91-4259 200 300</a><a href="mailto:sece@sece.ac.in" style="margin:0">sece@sece.ac.in</a></div>
+</div></div>
+<header class="site">
+  <div class="head-row">
+    <a class="brand" href="#/" aria-label="SECE Global Connect home">
+      <img class="logo" src="https://sece.ac.in/wp-content/uploads/2024/05/clg-logo2-1024x292.webp" alt="Sri Eshwar College of Engineering" onerror="this.style.display='none'">
+      <span class="cell"><b>SECE Global Connect</b><span>International Relations Cell</span></span>
+    </a>
+    <span class="spacer"></span>
+    <div class="head-actions">
+      <button class="btn ghost sm" id="bell" aria-label="Notifications">Alerts <span id="bellN" class="badge gold">0</span></button>
+      <a class="btn ghost sm" href="#/wishlist">Shortlist <span id="wishN" class="badge">0</span></a>
+      <button class="btn ghost sm" id="kioskBtn" aria-pressed="false">Kiosk mode</button>
+      <a class="btn gold" href="#/helpdesk">Ask the Cell</a>
+      <button class="btn sm burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <nav class="main" id="mainNav" aria-label="Main"><ul id="navList"></ul></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="site"><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>Sri Eshwar College of Engineering</h4><p>An autonomous institution, Coimbatore, Tamil Nadu, India. SECE Global Connect is run by the International Relations Cell.</p><p>Phone <a style="display:inline" href="tel:+914259200300">+91-4259 200 300</a><br>Email <a style="display:inline" href="mailto:sece@sece.ac.in">sece@sece.ac.in</a></p></div>
+    <div><h4>Explore</h4><a href="#/universities">Global universities</a><a href="#/matcher">Course matcher</a><a href="#/abroad">SECE to abroad</a><a href="#/partners">Partners and MoUs</a><a href="#/events">Events</a></div>
+    <div><h4>For students</h4><a href="#/exchange/student">Student exchange</a><a href="#/internships">Internships</a><a href="#/helpdesk">Help desk</a><a href="#/quiz">Global Explorer quiz</a><a href="#/community">Ambassadors and alumni</a></div>
+    <div><h4>Official links</h4><a href="https://sece.ac.in/" target="_blank" rel="noopener">SECE website</a><a href="https://studyinindia.gov.in/" target="_blank" rel="noopener">Study in India portal</a><a href="#/admin">Administrator sign-in</a></div>
+  </div>
+  <div class="copy">University rankings: QS World University Rankings 2027 dataset supplied by the International Cell. Programme alignment scores are indicative mappings, not admission eligibility.</div>
+</div></footer>
+
+<button class="fab" id="chatFab">Ask I-GUIDE</button>
+<section class="chat" id="chat" aria-label="I-GUIDE assistant">
+  <header><b>I-GUIDE</b><span>Answers from approved SECE information and the QS dataset</span></header>
+  <div class="msgs" id="msgs"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Ask about a country, programme or exchange" aria-label="Your question"><button class="btn sm" type="submit">Send</button></form>
+</section>
+<div class="overlay" id="overlay"><div class="drawer" id="drawer" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/qrcode.js"></script>
+<script src="js/qs-data.js"></script>
+<script src="js/worldmap.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/admin.js"></script>
+<script>SGC.start();</script>
+</body>
+</html>
