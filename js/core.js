@@ -198,8 +198,8 @@ window.SGC = (function () {
   S.toggleCompare = id => { if (cmp.toggle(id)) toast(cmp.set.includes(id) ? 'Added to compare' : 'Removed from compare'); $$('[data-cmp="' + id + '"]').forEach(b => b.checked = cmp.set.includes(id)); };
   S.renderCompareBar = () => {
     let bar = $('#cmpBar'); if (!bar) { bar = document.createElement('div'); bar.id = 'cmpBar'; bar.className = 'compare-bar'; document.body.appendChild(bar); }
-    bar.classList.toggle('on', cmp.set.length > 0);
-    bar.innerHTML = `<b>${cmp.set.length} selected to compare</b><span>${cmp.set.map(i => esc(U[i].name)).join(' · ')}</span><span style="flex:1"></span><button class="btn gold sm" onclick="SGC.showCompare()" ${cmp.set.length < 2 ? 'disabled' : ''}>Compare</button><button class="btn light sm" onclick="SGC.clearCompare()">Clear</button>`;
+    bar.classList.toggle('on', cmp.set.length > 0); document.body.classList.toggle('cmp-on', cmp.set.length > 0);
+    bar.innerHTML = `<b>${cmp.set.length} selected to compare</b><span class="cmp-names">${cmp.set.map(i => esc(U[i].name)).join(', ')}</span><span style="flex:1"></span><button class="btn gold sm" onclick="SGC.showCompare()" ${cmp.set.length < 2 ? 'disabled' : ''}>Compare</button><button class="btn light sm" onclick="SGC.clearCompare()">Clear</button>`;
   };
   S.clearCompare = () => { cmp.set = []; S.renderCompareBar(); $$('[data-cmp]').forEach(b => b.checked = false); };
   S.showCompare = () => {

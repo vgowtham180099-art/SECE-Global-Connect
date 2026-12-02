@@ -74,7 +74,7 @@
     el.innerHTML = `<div class="filters"><div><label for="mk">What do you want to manage</label><select id="mk">${keys.map(k => `<option value="${k}">${COLL[k].title}</option>`).join('')}</select></div></div><div id="mg"></div>`;
     const draw = () => {
       const rows = records.all(key), def = COLL[key], r = edit ? rows.find(x => x.id === edit) || {} : {};
-      $('#mg').innerHTML = `<div class="grid g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start">
+      $('#mg').innerHTML = `<div class="grid split" style="gap:24px;align-items:start">
         <form id="mf" class="card"><h3>${edit ? 'Edit' : 'Add'} ${def.title.toLowerCase()}</h3><div class="form-grid">${formHtml(key, r)}</div><p style="font-size:.82rem">Photos, logos, PDFs and MoU documents are added as links. Upload files to the college website or a shared drive and paste the address.</p><button class="btn gold">${edit ? 'Save changes' : 'Publish'}</button> ${edit ? '<button type="button" class="btn ghost" id="cn">Cancel</button>' : ''}</form>
         <div><h3>${rows.length} saved</h3>${rows.length ? rows.map(x => `<div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center"><span><b>${esc(x[def.nameKey])}</b><br><small>${esc(x[def.badgeKey] || '')}</small></span><span style="white-space:nowrap"><button class="btn sm ghost" data-e="${x.id}">Edit</button> <button class="btn sm danger" data-d="${x.id}">Delete</button></span></div>`).join('') : '<div class="empty"><p style="margin:0">Nothing saved yet.</p></div>'}</div></div>`;
       $('#mf').onsubmit = e => {
@@ -116,7 +116,7 @@
     $('#us').oninput = e => {
       const v = e.target.value.toLowerCase(); if (v.length < 3) { $('#ur').innerHTML = ''; return; }
       const L = U.filter(u => u.name.toLowerCase().includes(v)).slice(0, 8);
-      $('#ur').innerHTML = L.map(u => `<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center"><span>${esc(u.rank)}. ${esc(u.name)}</span><input data-w="${esc(u.name)}" type="url" placeholder="Official website URL" value="${esc(web[u.name] || '')}"><button class="btn sm danger" data-h="${esc(u.name)}">Hide</button></div>`).join('');
+      $('#ur').innerHTML = L.map(u => `<div class="uw-row"><span>${esc(u.rank)}. ${esc(u.name)}</span><input data-w="${esc(u.name)}" type="url" placeholder="Official website URL" value="${esc(web[u.name] || '')}"><button class="btn sm danger" data-h="${esc(u.name)}">Hide</button></div>`).join('');
       $$('[data-w]', $('#ur')).forEach(i => i.onchange = () => { const w = LS.get('uniWeb', {}); if (i.value && !isUrl(i.value)) return toast('Enter a full address starting with https://'); w[i.dataset.w] = i.value; LS.set('uniWeb', w); toast('Website saved'); });
       $$('[data-h]', $('#ur')).forEach(b => b.onclick = () => { const r = LS.get('uniRemoved', []); r.push(b.dataset.h); LS.set('uniRemoved', r); toast('Hidden. Reload to apply.'); });
     };

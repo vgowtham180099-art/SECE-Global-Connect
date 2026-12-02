@@ -105,7 +105,7 @@
       <div class="sec-head"><div><div class="bars"><i></i><i></i><i></i></div><h2>Global student stories</h2></div><a class="btn ghost" href="#/stories">All stories</a></div>
       ${stories.length ? `<div class="grid g3">${stories.map(s => `<div class="card"><span class="badge pur">${esc(s.kind)}</span><h3 style="margin-top:10px">${esc(s.name)}</h3><p>${esc((s.story || '').slice(0, 180))}</p></div>`).join('')}</div>` : empty('Stories coming soon', 'Exchange students, interns and alumni abroad can share their journeys. Stories are published only with consent.', '<a class="btn ghost" href="#/helpdesk">Share your story</a>')}
     </div></section>
-    <section class="section dark"><div class="wrap" style="display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center">
+    <section class="section dark"><div class="wrap qr-row">
       <div><h2>Quick access</h2><div class="chips" style="margin-bottom:16px"><a class="chip" href="#/feedback">Feedback surveys</a><a class="chip" href="#/reports">Reports</a><a class="chip" href="#/helpdesk">Enquiries</a><a class="chip" href="#/quiz">Global Explorer quiz</a><a class="chip" href="#/analytics">Impact dashboard</a><a class="chip" href="#/community">Ambassadors and alumni</a></div><p>Scan the code to continue on your phone. Your shortlist stays on the device you shortlisted from.</p></div>
       <div class="qr-box" id="homeQR"></div>
     </div></section>`);
@@ -117,11 +117,11 @@
   /* ======================= UNIVERSITIES ======================= */
   const PAGE = 25;
   function uniRows(list, start) {
-    return list.map(u => `<tr><td class="rank">${esc(u.rank)}<small>prev ${esc(u.prev ?? '-')}</small></td>
+    return list.map(u => `<tr><td class="rank" data-l="QS 2027 rank">${esc(u.rank)}<small>prev ${esc(u.prev ?? '-')}</small></td>
       <td><a href="#" onclick="SGC.uniDrawer(${u.id});return false"><b>${esc(u.name)}</b></a><br><small>${esc(u.streams ? u.streams.slice(0, 90) + (u.streams.length > 90 ? '...' : '') : '')}</small></td>
-      <td>${esc(u.country)}<br><small>${esc(u.region)}</small></td><td>${esc(u.type || '-')}</td>
-      <td style="min-width:130px">${u.mapped ? `<b>${alignText(u)}</b><div class="meter"><i style="width:${u.hi}%"></i></div><small>${esc(u.cat)}</small>` : '<small>No mapping in workbook</small>'}</td>
-      <td style="white-space:nowrap"><button class="btn sm ghost" data-wish="${u.id}" aria-label="Shortlist ${esc(u.name)}" onclick="SGC.toggleWish(${u.id})">${wish.has(u.name) ? '♥' : '♡'}</button>
+      <td data-l="Country">${esc(u.country)}<br><small>${esc(u.region)}</small></td><td data-l="Type">${esc(u.type || '-')}</td>
+      <td data-l="Alignment with SECE" style="min-width:130px">${u.mapped ? `<b>${alignText(u)}</b><div class="meter"><i style="width:${u.hi}%"></i></div><small>${esc(u.cat)}</small>` : '<small>No mapping in workbook</small>'}</td>
+      <td data-l="Shortlist" style="white-space:nowrap"><button class="btn sm ghost" data-wish="${u.id}" aria-label="Shortlist ${esc(u.name)}" onclick="SGC.toggleWish(${u.id})">${wish.has(u.name) ? '♥' : '♡'}</button>
       <label style="display:inline-flex;gap:4px;align-items:center;margin-left:6px;font-weight:500"><input type="checkbox" style="width:auto;min-height:0" data-cmp="${u.id}" ${cmp.set.includes(u.id) ? 'checked' : ''} onchange="SGC.toggleCompare(${u.id})">Compare</label></td></tr>`).join('');
   }
   function pager(el, total, cur, go) {
@@ -136,7 +136,7 @@
     const st = { q: q.q || '', country: q.country || '', region: '', type: '', band: '', mapped: false, sort: 'rank', page: 1 };
     page(main, S.banner('Global university explorer', 'QS World University Rankings 2027, with SECE course mapping where the workbook provides it.', 'Global universities') + `
     <section class="section"><div class="wrap">
-      <div class="grid g2" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-bottom:24px;align-items:start">
+      <div class="grid split" style="gap:24px;margin-bottom:24px;align-items:start">
         <div class="card" style="background:var(--ink);padding:12px"><div id="exMap" style="position:relative"></div><p style="color:#bcd0ee;font-size:.82rem;margin:6px 6px 0">Select a marker to filter by country.</p></div>
         <div><h2 id="exTitle"></h2><p>Search by name, or filter by country, region, institution type and QS rank band. Use the heart to shortlist and the Compare box to compare up to four.</p><div class="note info">Alignment percentages are indicative course-mapping scores from the supplied workbook. They are not admission eligibility.</div><a class="btn ghost" href="#/wishlist">Open my shortlist</a></div>
       </div>
@@ -149,7 +149,7 @@
         <div><label for="fs">Sort by</label><select id="fs"><option value="rank">QS rank</option><option value="name">Name</option><option value="align">Alignment, highest first</option></select></div>
         <div><label style="display:flex;gap:8px;align-items:center"><input id="fm" type="checkbox" style="width:auto;min-height:0">Only with course mapping</label><button class="btn ghost sm" id="fx" style="margin-top:8px">Reset filters</button></div>
       </div>
-      <div class="table-wrap"><table><thead><tr><th>QS rank</th><th>University</th><th>Country</th><th>Type</th><th>Alignment with SECE</th><th>Shortlist</th></tr></thead><tbody id="uBody"></tbody></table></div>
+      <div class="table-wrap"><table class="rt"><thead><tr><th>QS rank</th><th>University</th><th>Country</th><th>Type</th><th>Alignment with SECE</th><th>Shortlist</th></tr></thead><tbody id="uBody"></tbody></table></div>
       <div class="pager" id="uPager"></div>
     </div></section>`);
     const draw = () => {
@@ -189,9 +189,9 @@
         <div><label for="mt">Alignment level</label><select id="mt"><option value="">Any level</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></div>
         <div><label for="ms">Sort by</label><select id="ms"><option value="align">Alignment, then rank</option><option value="rank">QS rank</option></select></div>
       </div>
-      <div class="grid g2" style="gap:24px;margin-bottom:22px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)"><div class="card"><h3>Alignment levels for this programme</h3><div id="dist"></div></div><div class="card"><h3>Best-ranked matches by country</h3><div id="topc"></div></div></div>
+      <div class="grid split" style="gap:24px;margin-bottom:22px;"><div class="card"><h3>Alignment levels for this programme</h3><div id="dist"></div></div><div class="card"><h3>Best-ranked matches by country</h3><div id="topc"></div></div></div>
       <h2 id="mTitle"></h2>
-      <div class="table-wrap"><table><thead><tr><th>QS rank</th><th>University and country</th><th>SECE programme</th><th>Related specialisations</th><th>Alignment</th><th>Programme page</th><th>Compare</th></tr></thead><tbody id="mBody"></tbody></table></div>
+      <div class="table-wrap"><table class="rt"><thead><tr><th>QS rank</th><th>University and country</th><th>SECE programme</th><th>Related specialisations</th><th>Alignment</th><th>Programme page</th><th>Compare</th></tr></thead><tbody id="mBody"></tbody></table></div>
       <div class="pager" id="mPager"></div>
       <div class="card" style="margin-top:28px"><h3>Recommend for me</h3><p>Tell us what you want to do and we will list the five best-ranked universities in your chosen region that align with your programme.</p>
         <div class="form-grid"><div><label for="rg">Preferred region</label><select id="rg"><option value="">Anywhere</option>${regions.map(r => `<option>${esc(r)}</option>`).join('')}</select></div><div><label for="ri">What do you want to do</label><select id="ri"><option>Higher studies</option><option>Research</option><option>Semester exchange</option><option>Internship</option></select></div><div style="align-self:end"><button class="btn gold" id="recBtn">Show recommendations</button></div></div><div id="rec" style="margin-top:14px"></div></div>
@@ -210,11 +210,11 @@
       const top = Object.values(bc).sort((a, b) => a.rankNum - b.rankNum).slice(0, 6);
       $('#topc').innerHTML = top.map(u => `<div class="bar-row"><span>${esc(u.country.replace(' of America', ''))}</span><span class="t"><i class="g" style="width:${Math.max(6, 100 - u.rankNum / 12)}%"></i></span><b>${esc(u.rank)}</b></div>`).join('') + '<small>Bar length shows how high the best-ranked match is; the number is its QS 2027 rank.</small>';
       const sl = L.slice((st.page - 1) * PAGE, st.page * PAGE);
-      $('#mBody').innerHTML = sl.length ? sl.map(u => `<tr><td class="rank">${esc(u.rank)}</td><td><a href="#" onclick="SGC.uniDrawer(${u.id});return false"><b>${esc(u.name)}</b></a><br><small>${esc(u.country)}</small></td>
-        <td><span class="badge">${esc(st.prog)}</span></td><td><small>${esc(u.streams)}</small></td>
-        <td style="min-width:120px"><b>${alignText(u)}</b><div class="meter"><i style="width:${u.hi}%"></i></div><small>${esc(u.cat)}</small></td>
-        <td><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(S.officialUrl(u) || S.googleSearch(u.name + ' ' + (u.streams.split(',')[0] || 'engineering') + ' programme'))}">${S.officialUrl(u) ? 'Official page' : 'Find page'}</a></td>
-        <td><input type="checkbox" style="width:auto;min-height:0" aria-label="Compare ${esc(u.name)}" data-cmp="${u.id}" ${cmp.set.includes(u.id) ? 'checked' : ''} onchange="SGC.toggleCompare(${u.id})"></td></tr>`).join('') : `<tr><td colspan="7">${empty('No match', 'No university meets all the filters. Remove one to widen the search.')}</td></tr>`;
+      $('#mBody').innerHTML = sl.length ? sl.map(u => `<tr><td class="rank" data-l="QS 2027 rank">${esc(u.rank)}</td><td><a href="#" onclick="SGC.uniDrawer(${u.id});return false"><b>${esc(u.name)}</b></a><br><small>${esc(u.country)}</small></td>
+        <td data-l="SECE programme"><span class="badge">${esc(st.prog)}</span></td><td data-l="Related specialisations"><small>${esc(u.streams)}</small></td>
+        <td data-l="Alignment" style="min-width:120px"><b>${alignText(u)}</b><div class="meter"><i style="width:${u.hi}%"></i></div><small>${esc(u.cat)}</small></td>
+        <td data-l="Programme page"><a class="btn sm ghost" target="_blank" rel="noopener" href="${esc(S.officialUrl(u) || S.googleSearch(u.name + ' ' + (u.streams.split(',')[0] || 'engineering') + ' programme'))}">${S.officialUrl(u) ? 'Official page' : 'Find page'}</a></td>
+        <td data-l="Compare"><input type="checkbox" style="width:auto;min-height:0" aria-label="Compare ${esc(u.name)}" data-cmp="${u.id}" ${cmp.set.includes(u.id) ? 'checked' : ''} onchange="SGC.toggleCompare(${u.id})"></td></tr>`).join('') : `<tr><td colspan="7">${empty('No match', 'No university meets all the filters. Remove one to widen the search.')}</td></tr>`;
       pager($('#mPager'), L.length, st.page, p => { st.page = p; draw(); });
     };
     fill();
@@ -319,7 +319,7 @@
     const cats = [['Higher studies abroad', 'MS, M.Eng and Ph.D. at QS-ranked universities.', '#/matcher'], ['Overseas internships', 'Summer, winter, research and virtual internships.', '#/internships'], ['Research opportunities', 'Research visits and joint projects with partner labs.', '#/outward'], ['International conferences', 'Present and attend conferences abroad.', '#/events'], ['Semester abroad', 'Credit-bearing semester exchange.', '#/exchange/student'], ['Summer and winter schools', 'Short intensive programmes.', '#/events'], ['Global certifications', 'Industry and university certifications.', '#/helpdesk'], ['International competitions', 'Hackathons and design contests.', '#/events'], ['Global student projects', 'Joint projects with students abroad.', '#/outward']];
     const top = countries.slice().sort((a, b) => byCountry[b].length - byCountry[a].length).slice(0, 12);
     page(main, S.banner('SECE to abroad', 'The pathway from Coimbatore to universities and organisations around the world.', 'SECE to abroad') + `<section class="section"><div class="wrap">
-      <div class="grid g2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start"><div class="card" style="background:var(--ink);padding:12px"><div id="abMap" style="position:relative"></div></div>
+      <div class="grid split" style="gap:24px;align-items:start"><div class="card" style="background:var(--ink);padding:12px"><div id="abMap" style="position:relative"></div></div>
       <div><h2 id="abT">Select a country</h2><div id="abP"><p>Select a marker to see universities in that country and the opportunities the portal has for it.</p></div></div></div>
       <h2 style="margin-top:36px">Ways to go abroad</h2><div class="grid g3">${cats.map(c => `<a class="card link" href="${c[2]}"><h3>${c[0]}</h3><p>${c[1]}</p></a>`).join('')}</div>
       <h2 style="margin-top:36px">Countries with the most QS-ranked universities</h2><div class="tagline">${top.map(c => `<a class="chip" style="color:var(--blue);border-color:var(--line);background:#fff" href="#/universities?country=${encodeURIComponent(c)}">${esc(c)} (${byCountry[c].length})</a>`).join('')}</div>
@@ -368,7 +368,7 @@
     f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); d.status = 'New'; records.add('enquiries', d); f.outerHTML = `<div class="card" style="border-top:4px solid var(--ok)"><h3>Enquiry received</h3><p>Thank you, ${esc(d.name)}. This portal stores enquiries on this device until the administrator exports them. Please also email <a href="mailto:sece@sece.ac.in">sece@sece.ac.in</a> if your question is urgent.</p></div>`; S.refreshBell(); };
   }
   S.routes['/helpdesk'] = (main, q) => {
-    page(main, S.banner('International Cell help desk', 'Ask about opportunities, guidance, exchange, internships, scholarships and events.', 'Help desk') + `<section class="section"><div class="wrap grid g2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start">
+    page(main, S.banner('International Cell help desk', 'Ask about opportunities, guidance, exchange, internships, scholarships and events.', 'Help desk') + `<section class="section"><div class="wrap grid split" style="gap:28px;align-items:start">
       <div>${enquiryForm(q.topic || TOPICS[0], q.ev ? 'I would like to register for: ' + q.ev : '')}</div>
       <div><div class="card" style="background:linear-gradient(135deg,var(--deep),var(--purple));color:#fff"><h3 style="color:#fff">Ask I-GUIDE</h3><p style="color:#dbe6f7">I-GUIDE answers from approved SECE information and the QS dataset. It will say when it does not know.</p><button class="btn gold" onclick="document.getElementById('chat').classList.add('open')">Open I-GUIDE</button></div>
       <div class="card" style="margin-top:16px"><h3>Contact</h3><p>Sri Eshwar College of Engineering<br>Phone <a href="tel:+914259200300">+91-4259 200 300</a><br>Email <a href="mailto:sece@sece.ac.in">sece@sece.ac.in</a></p></div></div></div></section>`);
@@ -394,7 +394,7 @@
   /* ======================= WISHLIST ======================= */
   S.routes['/wishlist'] = main => {
     const L = wish.all().map(n => U.find(u => u.name === n)).filter(Boolean);
-    page(main, S.banner('My university shortlist', 'Universities you saved on this device.', 'Shortlist') + `<section class="section"><div class="wrap">${L.length ? `<div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"><button class="btn" id="cmpAll">Compare first four</button><button class="btn ghost" id="expW">Download as CSV</button><button class="btn ghost" onclick="window.print()">Print or save as PDF</button></div><div class="table-wrap"><table><thead><tr><th>QS rank</th><th>University</th><th>Country</th><th>Alignment</th><th></th></tr></thead><tbody>${L.map(u => `<tr><td class="rank">${esc(u.rank)}</td><td><a href="#" onclick="SGC.uniDrawer(${u.id});return false"><b>${esc(u.name)}</b></a></td><td>${esc(u.country)}</td><td>${alignText(u)}</td><td><button class="btn sm ghost" onclick="SGC.toggleWish(${u.id});SGC.route()">Remove</button></td></tr>`).join('')}</tbody></table></div>` : empty('Your shortlist is empty', 'Use the heart on any university to save it here.', '<a class="btn" href="#/universities">Explore universities</a>')}</div></section>`);
+    page(main, S.banner('My university shortlist', 'Universities you saved on this device.', 'Shortlist') + `<section class="section"><div class="wrap">${L.length ? `<div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"><button class="btn" id="cmpAll">Compare first four</button><button class="btn ghost" id="expW">Download as CSV</button><button class="btn ghost" onclick="window.print()">Print or save as PDF</button></div><div class="table-wrap"><table class="rt"><thead><tr><th>QS rank</th><th>University</th><th>Country</th><th>Alignment</th><th></th></tr></thead><tbody>${L.map(u => `<tr><td class="rank">${esc(u.rank)}</td><td><a href="#" onclick="SGC.uniDrawer(${u.id});return false"><b>${esc(u.name)}</b></a></td><td>${esc(u.country)}</td><td>${alignText(u)}</td><td><button class="btn sm ghost" onclick="SGC.toggleWish(${u.id});SGC.route()">Remove</button></td></tr>`).join('')}</tbody></table></div>` : empty('Your shortlist is empty', 'Use the heart on any university to save it here.', '<a class="btn" href="#/universities">Explore universities</a>')}</div></section>`);
     if (L.length) { $('#cmpAll').onclick = () => { cmp.set = L.slice(0, 4).map(u => u.id); S.renderCompareBar(); S.showCompare(); }; $('#expW').onclick = () => S.download('sece-shortlist.csv', S.toCSV([['QS rank', 'University', 'Country', 'Alignment']].concat(L.map(u => [u.rank, u.name, u.country, alignText(u)])))); }
   };
 
