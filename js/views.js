@@ -38,9 +38,10 @@
   ];
   const PEOPLE = [
     { name: 'Mr. Kannan Narasimhan', role: 'Dean – Industry & International Relations', img: 'img/kannan-narasimhan.jpg', ini: 'KN' },
+    { name: 'Dr. A. Babu Karuppiah', role: 'Professor, ECE', img: 'https://sece.ac.in/wp-content/uploads/2024/07/Dr.Babu-Karuppaya.jpg', ini: 'BK' },
+    { name: 'Ms. T. Nivethitha', role: 'Assistant Professor, ECE', img: 'https://sece.ac.in/wp-content/uploads/2024/06/Ms.T.Nivethitha.jpg', ini: 'TN' },
     { name: 'Kanagalatha G', role: 'Senior International Relationship Coordinator', img: 'img/kanagalatha.jpg', ini: 'KG' },
-    { name: 'Sowmya Priya M', role: 'Executive Assistant & International Relationship Coordinator', img: 'img/sowmya-priya.jpg', ini: 'SP' },
-    { name: 'Ms. T. Nivethitha', role: 'Assistant Professor, ECE', img: 'https://sece.ac.in/wp-content/uploads/2024/06/Ms.T.Nivethitha.jpg', ini: 'TN' }
+    { name: 'Sowmya Priya M', role: 'Executive Assistant & International Relationship Coordinator', img: 'img/sowmya-priya.jpg', ini: 'SP' }
   ];
   S.routes['/'] = main => {
     const mapped = U.filter(u => u.mapped);
